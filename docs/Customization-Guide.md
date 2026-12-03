@@ -22,11 +22,11 @@ See below the full supported set of customization options available in the tool,
   - See all available configuration option details in the [Migration CLI README](../Migration.Tool.CLI/README.md).
 
 - **Data transformation extensions** (`Migration.Tool.Extensions` project)
-  - Use extension points for targeted field, widget, content type, and content item migration logic.
+  - Use extension points for targeted field, widget, content type, content item, and form migration logic.
   - These extensions are often used together with configuration options (`appsettings.json`) as part of a hybrid approach.
   - Typical fit: targeted, project-specific transformations that configuration alone doesn't cover.
-  - Example: map one custom form control value, transform widget properties, migrate/reshape widget structures, customize linked page handling, convert pages to widgets, link child pages as content item references, or merge/remodel selected content types.
-  - See [Data Transformation Extensions](customization/Data-Transformation-Extensions.md) for an overview
+  - Example: map one custom form control value, transform widget properties, migrate/reshape widget structures, customize linked page handling, convert pages to widgets, link child pages as content item references, migrate forms to specific workspaces, or merge/remodel selected content types.
+  - See [Data Transformation Extensions](customization/Data-Transformation-Extensions.md) for an overview.
 
 - **Command pipeline customization** (`IPipelineBehavior<TRequest, TResponse>`)
   - Use pipeline behaviors for command-stage orchestration before/after specific migration commands.

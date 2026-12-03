@@ -4,7 +4,7 @@
 
 Use this page as the docs-first entry point for data transformation extensions.
 
-Use this page when configuration alone is not enough and you need custom transformation logic for specific fields, widgets, content types, or page relationships.
+Use this page when configuration alone is not enough and you need custom transformation logic for specific fields, widgets, content types, page relationships, or form workspaces.
 
 > For conceptual understanding and migration strategies, see the [Upgrade Deep Dive guides](https://docs.kentico.com/x/upgrade_deep_dives_guides). If you are a developer new to upgrades and data migration, take the [developer training on upgrades](https://docs.kentico.com/paths/xbyk-upgrade-developer) in our Learn portal.
 
@@ -56,21 +56,14 @@ See [Content Item Directors (`ContentItemDirectorBase`)](Content-Item-Directors.
 
 ### Form Directors (`FormDirectorBase`)
 
-Control migration behavior of individual forms.
+Choose the target [workspaces](https://docs.kentico.com/x/workspaces_xp) for migrated forms based on custom logic. For example, you can migrate forms from each source site to a separate workspace named after the site.
+
+See [Form Directors (`FormDirectorBase`)](Form-Directors.md) for details and implementation.
 
 **Use cases:**
 
-- Migrate forms to a specific [workspace](https://docs.kentico.com/x/workspaces_xp) (e.g., one workspace per source site)
-
-Override the `Direct(source, options)` method. `source` provides the source form (`SourceForm`) and its site (`SourceSite`). Call `options.OverrideWorkspace(name, displayName)` to migrate the form to the workspace with the given code name (the workspace is created if it doesn't exist), or `options.OverrideWorkspace(guid)` to use an existing workspace. Forms without an override are migrated to the workspace specified by the `TargetWorkspaceName` configuration key.
-
-When a director overrides the workspace, it is applied on every migration run. Forms without an override keep their current workspace in the target instance, if they have one.
-
-See [SampleFormWorkspaceDirector.cs](../../Migration.Tool.Extensions/CommunityMigrations/SampleFormWorkspaceDirector.cs) for an example. Register form directors as `FormDirectorBase` implementations:
-
-```csharp
-services.AddTransient<FormDirectorBase, SampleFormWorkspaceDirector>();
-```
+- Migrate selected forms to specific workspaces using custom migration logic
+  - Workspaces may already exist on the target instance or a director can create them  
 
 ### Widget Migrations (`IWidgetMigration`)
 
