@@ -63,7 +63,7 @@ See [Form Directors (`FormDirectorBase`)](Form-Directors.md) for details and imp
 **Use cases:**
 
 - Migrate selected forms to specific workspaces using custom migration logic
-  - Workspaces may already exist on the target instance or a director can create them  
+  - Workspaces may already exist on the target instance or a director can create them
 
 ### Widget Migrations (`IWidgetMigration`)
 
@@ -140,14 +140,19 @@ After all pages are migrated, the tool performs a final pass to update `TreePath
 
 The Kentico Migration Tool uses a handler-based architecture where handlers automatically call your custom migrations during data transformation. Typically, you do not interact with handlers directly—simply register your migrations and the migration tool will invoke them automatically.
 
-Custom migrations are called during transformation:
+Field migrations, widget migrations and widget property migrations are called during transformation:
 
 1. **Selection** - The tool evaluates your migration's boolean `ShallMigrate()` method, which determines if your migration is applicable in the provided context (e.g., matching field names, widget types, or content types)
 2. **Ranking** - If multiple migrations match, the one with the lowest `Rank` value is selected and applied
-3. **Execution** - Once selected, the tool invokes your transformation method to migrate the data (e.g., `MigrateValue()`, `MigrateWidget()`, or `Direct()`)
+3. **Execution** - Once selected, the tool invokes your transformation method to migrate the data (e.g., `MigrateValue()` or `MigrateWidget()`)
 
 > [!TIP]
 > Use `Rank < 100000` in custom migrations when you want to override default system migrations.
+
+Class mappings and directors do not use the selection and ranking steps:
+
+- **Class mappings** are applied to every source class whose name you pass to `SetFrom` and `ConvertFrom`.
+- **Content item directors and form directors**: The tool calls every registered director for each content item or form. To limit a director to certain items, set conditions in the `Direct` methods, for example on the source site, page type or form name.
 
 ## Registration
 

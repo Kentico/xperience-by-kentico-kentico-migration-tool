@@ -379,22 +379,22 @@ If required, you can [configure the tool](#convert-attachments-and-media-library
 In Xperience by Kentico, the Forms application is scoped under [workspaces](https://docs.kentico.com/x/workspaces_xp). The workspace where the form is placed on the target instance is determined in the following way:
 
 - [TargetWorkspaceName configuration option](#configuration): specifies the workspace on the target where the forms are migrated by default. Use the codename of an existing workspace.
-  - If the target project contains only a single workspace, and the key is empty or omitted, that workspace is used automatically.
-- [Custom migration logic](../docs/customization/Form-Directors.md): You can migrate individual forms to other workspaces using a form director (`FormDirectorBase`). For example, you can migrate forms from each source site to a separate workspace named after the site.
-  - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option
-  - Form director can create workspaces during migration.  
+  - Must be specified for a `--forms` run when the target project has multiple workspaces. Can be omitted when only a single workspace exist on the target, and that workspace is then used automatically.
+- [Custom migration logic](../docs/customization/Form-Directors.md): You can migrate individual forms to any workspace using a form director (`FormDirectorBase`). For example, you can migrate forms from each source site to a separate workspace named after the site.
+  - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option.
+  - Form directors can create workspaces during migration.
 - Repeated migrations: forms that already exist on the target instance keep their current workspace. Workspaces set explicitly by a form director are applied on every migration run.
 
 Form fields:
 
 - You can customize the default migration of fields using the [extensibility feature](../Migration.Tool.Extensions/README.md).
 
-The migration does not include:
+The migration does not include the content of:
 
-- the content of form autoresponder
-- notification emails.
+- form autoresponder emails
+- notification emails
 
-You can migrate form autoresponders to Xperience by Kentico manually by copying your HTML code and content into Email templates and Emails. See [Emails](https://docs.xperience.io/x/IaDWCQ).
+You can migrate form autoresponders to Xperience by Kentico manually by copying your HTML code and content into Email templates and Emails. See [Emails](https://docs.kentico.com/x/IaDWCQ).
 
 #### Users
 

@@ -2,13 +2,13 @@
 
 > **Audience:** Developers customizing the workspace where migrated forms are placed.
 
-Form directors (`FormDirectorBase`) set the target [workspace](https://docs.kentico.com/x/workspaces_xp) for each migrated form individually. Form directors can also create workspaces on the target instance during migration.
+Form directors (`FormDirectorBase`) can set the target [workspace](https://docs.kentico.com/x/workspaces_xp) for each migrated form individually. Form directors are also able to create workspaces on the target instance during migration.
 
-By default, forms are migrated to the workspace specified by the `TargetWorkspaceName` [configuration option](../../Migration.Tool.CLI/README.md#configuration). Use a form director to override the default and specify different the migration logic, for example, to make forms land in different workspaces, or to select the target workspace based on the properties of the source form.
+By default, forms are migrated to the workspace specified by the `TargetWorkspaceName` [configuration option](../../Migration.Tool.CLI/README.md#configuration). Use a form director to override the default and specify different migration logic, for example, to make forms land in different workspaces, or to select the target workspace based on the properties of the source form.
 
-The director does not have to override the default for every form. The forms that are not covered are migrated according to the default configuration option.
+The director does not have to set a workspace for every form. Forms for which no director sets a workspace are placed in the workspace specified by the `TargetWorkspaceName` option when they are new on the target instance.
 
-The workspaces set by a form director are applied on every migration, including the forms that already exist on the target instance. Other forms that exist on the target instance but are not covered by a director keep their current workspace.
+The workspaces set by a form director are applied on every migration run, including for forms that already exist on the target instance. Other existing forms, for which no director sets a workspace, keep their current workspace.
 
 ## Create Form Directors
 
@@ -20,8 +20,8 @@ The method is called once for each form during the `--forms` migration.
   - `SourceForm` - The form on the source instance.
   - `SourceSite` - The site of the form on the source instance.
 - `options` - Provides the methods for setting the workspace:
-  - `OverrideWorkspace(name, displayName)` - Migrates the form to the workspace with the specified code name. If the workspace does not exist on the target instance, it is created with the specified display name. The display name is not used for workspaces that already exist.
-  - `OverrideWorkspace(guid)` - Migrates the form to the existing workspace with the specified GUID. If no such workspace exists on the target instance, the form is not migrated and an error is logged.
+  - `OverrideWorkspace(name, displayName)` - Migrates the form to the workspace with the specified code name. If the workspace does not exist on the target instance, it is created with the specified display name. The display name is not used for workspaces that already exist. The limit for both workspace code name and display name in Xperience by Kentico is 45 characters.
+  - `OverrideWorkspace(guid)` - Migrates the form to the existing workspace with the specified GUID. If no such workspace exists on the target instance, the form is not migrated and an error is logged. You can obtain the GUID on the target from the `WorkspaceInfo.WorkspaceGUID` property.
 
 You can see a sample in [SampleFormWorkspaceDirector.cs](../../Migration.Tool.Extensions/CommunityMigrations/SampleFormWorkspaceDirector.cs). The sample migrates the forms of each source site to a workspace named after the site:
 
@@ -33,7 +33,8 @@ public class SampleFormWorkspaceDirector : FormDirectorBase
         if (source.SourceSite is { } site)
         {
             // Uses the SiteName as the code name for the workspace
-            // and the SiteDisplayName as the display name for the workspace
+            // and the SiteDisplayName as the display name for the workspace.
+            // Both code name and display name are limited to 45 by Xperience.
             options.OverrideWorkspace(site.SiteName, site.SiteDisplayName);
         }
     }
