@@ -23,7 +23,7 @@ The method is called once for each form during the `--forms` migration.
   - `OverrideWorkspace(name, displayName)` - Migrates the form to the workspace with the specified code name. If the workspace does not exist on the target instance, it is created with the specified display name. The display name is not used for workspaces that already exist. The limit for both workspace code name and display name in Xperience by Kentico is 45 characters.
   - `OverrideWorkspace(guid)` - Migrates the form to the existing workspace with the specified GUID. If no such workspace exists on the target instance, the form is not migrated and an error is logged. You can obtain the GUID on the target from the `WorkspaceInfo.WorkspaceGUID` property.
 
-You can see a sample in [SampleFormWorkspaceDirector.cs](../../Migration.Tool.Extensions/CommunityMigrations/SampleFormWorkspaceDirector.cs). The sample migrates the forms of each source site to a workspace named after the site:
+A director example that migrates the forms of each source site to a workspace named after the site:
 
 ```csharp
 public class SampleFormWorkspaceDirector : FormDirectorBase
@@ -34,12 +34,14 @@ public class SampleFormWorkspaceDirector : FormDirectorBase
         {
             // Uses the SiteName as the code name for the workspace
             // and the SiteDisplayName as the display name for the workspace.
-            // Both code name and display name are limited to 45 by Xperience.
+            // Both code name and display name are limited to 45 characters by Xperience.
             options.OverrideWorkspace(site.SiteName, site.SiteDisplayName);
         }
     }
 }
 ```
+
+You can see the sample in [SampleFormWorkspaceDirector.cs](../../Migration.Tool.Extensions/CommunityMigrations/SampleFormWorkspaceDirector.cs).
 
 ## Registration
 
