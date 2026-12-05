@@ -24,6 +24,7 @@ Currently, the Kentico Migration Tool supports the following types of data:
     - The site's presentation URL is the main domain of the default language. Sites without a valid presentation URL are logged with a warning.
     - The URL format is set only when the website channel is created and later runs don't change it. To change it, migrate into an empty target database or use the [conversion CLI tool](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#change-the-url-format-for-multilingual-sites) (intended for use before the site goes live).
 - Live site domain aliases with no visitor culture, or with the site's default culture, are included in the generated configuration as inbound-only alias domains of the default language (for channels with language-specific domains) or as a `DomainOverrides` suggestion (for channels with the language prefix URL format).
+- **Language prefix in URLs of the primary language** (Kentico Xperience 13 sources only): If the site uses content tree-based routing with the language prefix URL format and doesn't hide the language prefix for default culture URLs (the `CMSRoutingMode`, `CMSRoutingURLCultureFormat` and `CMSHideLanguagePrefixForDefaultCultureURL` settings), the website channel is created with the language prefix also in URLs of the primary language (`WebsiteChannelPrefixPrimaryLanguageUrls`). The setting is applied only when the channel is created.
 - See [README – Sites](../Migration.Tool.CLI/README.md#sites) for details.
 
 ### Cultures
