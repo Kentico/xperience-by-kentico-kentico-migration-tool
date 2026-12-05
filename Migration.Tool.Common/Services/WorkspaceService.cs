@@ -6,6 +6,7 @@ using Migration.Tool.Common.ContentItemOptions;
 using Migration.Tool.Common.Helpers;
 
 namespace Migration.Tool.Common.Services;
+
 public class WorkspaceService(IImporter importer, ILogger<WorkspaceService> logger, ToolConfiguration toolConfiguration)
 {
     public Lazy<WorkspaceInfo> FallbackWorkspace { get; } = new(() =>

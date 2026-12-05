@@ -92,13 +92,12 @@ public class ToolConfiguration
 
     #region Connection string of source instance
 
-    private string? kxConnectionString;
 
     [ConfigurationKeyName(ConfigurationNames.KxConnectionString)]
     public string KxConnectionString
     {
-        get => kxConnectionString!;
-        set => kxConnectionString = value;
+        get => field!;
+        set;
     }
 
     #endregion
@@ -110,15 +109,15 @@ public class ToolConfiguration
 #pragma warning restore CS0618 // Type or member is obsolete
     public string XbKConnectionString
     {
-        get => xbkConnectionString!;
-        set => xbkConnectionString = value;
+        get => field!;
+        set;
     }
 
     public void SetXbKConnectionStringIfNotEmpty(string? connectionString)
     {
         if (!string.IsNullOrWhiteSpace(connectionString))
         {
-            xbkConnectionString = connectionString;
+            XbKConnectionString = connectionString;
         }
     }
 
@@ -128,7 +127,6 @@ public class ToolConfiguration
 
     private HashSet<string>? classNamesConvertToContentHub;
     private HashSet<string>? classNamesCreateReusableSchema;
-    private string? xbkConnectionString;
 
 #pragma warning disable CS0618 // Type or member is obsolete
     [ConfigurationKeyName(ConfigurationNames.XbKDirPath)]

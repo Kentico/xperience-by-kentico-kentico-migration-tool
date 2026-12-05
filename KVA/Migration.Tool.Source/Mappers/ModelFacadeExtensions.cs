@@ -2,6 +2,7 @@
 using Migration.Tool.Source.Model;
 
 namespace Migration.Tool.Source.Mappers;
+
 internal static class ModelFacadeExtensions
 {
     internal static ICmsTree? LocateAncestor(this ModelFacade modelFacade, ICmsTree ksNode, int parentLevel)

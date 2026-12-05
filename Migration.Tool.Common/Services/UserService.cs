@@ -1,6 +1,7 @@
 ﻿using CMS.Membership;
 
 namespace Migration.Tool.Common.Services;
+
 public class UserService
 {
     private const string DefaultAdminName = "administrator";

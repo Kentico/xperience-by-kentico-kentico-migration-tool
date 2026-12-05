@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 internal class ConvertToWidgetDirective(string widgetType, Guid? widgetGuid, Guid? widgetVariantGuid) : ContentItemDirectiveBase, IWidgetLocationOptions, IWidgetPropertiesOptions, IWidgetOnPageOptions, IConvertToWidgetOptions, IWidgetInEditableAreaOptions, IWidgetInSectionOptions
 {
     internal string WidgetType { get; } = widgetType;

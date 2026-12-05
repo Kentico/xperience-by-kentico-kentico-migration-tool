@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 
 namespace Migration.Tool.Common.Helpers;
+
 public class WebsiteChannelDomainSanitizer
 {
     private readonly ILogger logger;

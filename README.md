@@ -72,7 +72,7 @@ Before running the migration, ensure you have:
   - KX13 must be **Refresh 5 (hotfix 13.0.64) or higher**
 - **Target Xperience by Kentico instance** set up and running
   - must be compatible with the version of migration tool (see [version compatibility matrix](#library-version-matrix))
-- **[.NET 8.0 or newer](https://dotnet.microsoft.com/en-us/download/dotnet) SDK** installed
+- **[.NET 10.0 or newer](https://dotnet.microsoft.com/en-us/download/dotnet) SDK** installed
 - **Kentico Migration Tool source code** cloned or downloaded from this repository
 
   > [!NOTE]
@@ -93,7 +93,7 @@ For a lift-and-shift migration, use the migration tool's default configuration:
 4. **Run the migration** - Navigate to the output directory and execute the CLI tool:
 
    ```powershell
-   cd .\Migration.Tool.CLI\bin\Release\net8.0
+   cd .\Migration.Tool.CLI\bin\Release\net10.0
    .\Migration.Tool.CLI.exe migrate --sites --users --page-types --pages
    ```
 
