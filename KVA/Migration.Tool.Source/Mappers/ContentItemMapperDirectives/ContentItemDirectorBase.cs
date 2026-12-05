@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 public abstract class ContentItemDirectorBase
 {
     internal Func<Guid, JToken> MediaInfoLoader = null!;
