@@ -18,12 +18,13 @@ The project enables you to:
 
 - `IClassMapping` – remodel content type structure and field definitions
 - `ContentItemDirectorBase` – control per-item migration decisions and relationships
+- `FormDirectorBase` – control per-form migration decisions (e.g., target workspace)
 - `IFieldMigration` – transform field definitions and values
 - `IWidgetMigration` – transform widget types/structures
 - `IWidgetPropertyMigration` – transform widget property values
 
 ## Detailed Documentation
 
-See [Data Transformation Extensions](../docs/customization/Data-Transformation-Extensions.md) for detailed explanation on how to define custom [Class Mappings](../docs/customization/Class-Mappings.md), [Content Item Directors](../docs/customization/Content-Item-Directors.md), [Field Migrations](../docs/customization/Field-Migrations.md), [Widget Migrations](../docs/customization/Widget-Migrations.md) and [Widget Property Migrations](../docs/customization/Widget-Property-Migrations.md).
+See [Data Transformation Extensions](../docs/customization/Data-Transformation-Extensions.md) for detailed explanation on how to define custom [Class Mappings](../docs/customization/Class-Mappings.md), [Content Item Directors](../docs/customization/Content-Item-Directors.md), [Form Directors](../docs/customization/Form-Directors.md), [Field Migrations](../docs/customization/Field-Migrations.md), [Widget Migrations](../docs/customization/Widget-Migrations.md) and [Widget Property Migrations](../docs/customization/Widget-Property-Migrations.md).
 
 For an overview of available Kentico Migration Tool customization options see the [Customization Guide](../docs/Customization-Guide.md).
