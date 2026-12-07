@@ -44,10 +44,11 @@ public class CmsFormMapper(
         target.FormGUID = source.FormGUID;
 
         var actionProvider = new FormActionProvider();
-        var formSource = new FormSource(source, modelFacade.SelectById<ICmsSite>(source.FormSiteID));
+        Lazy<FormSource> formSource = new(() => new FormSource(source, modelFacade.SelectById<ICmsSite>(source.FormSiteID)));
+
         foreach (var director in directors)
         {
-            director.Direct(formSource, actionProvider);
+            director.Direct(formSource.Value, actionProvider);
         }
 
         if (actionProvider.WorkspaceOptions is { } workspaceOptions)
