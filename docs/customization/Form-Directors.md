@@ -21,7 +21,7 @@ The method is called once for each form during the `--forms` migration.
   - `SourceSite` - The site of the form on the source instance.
 - `options` - Provides the methods for setting the workspace:
   - `OverrideWorkspace(name, displayName)` - Migrates the form to the workspace with the specified code name. If the workspace does not exist on the target instance, it is created with the specified display name. The display name is not used for workspaces that already exist. The limit for both workspace code name and display name in Xperience by Kentico is 45 characters.
-  - `OverrideWorkspace(guid)` - Migrates the form to the existing workspace with the specified GUID. If no such workspace exists on the target instance, the form is not migrated and an error is logged. You can obtain the GUID on the target from the `WorkspaceInfo.WorkspaceGUID` property.
+  - `OverrideWorkspace(guid)` - Migrates the form to the existing workspace with the specified GUID. If no such workspace exists on the target instance, the form and its data are not migrated and an error is logged. You can obtain the GUID on the target from the `WorkspaceInfo.WorkspaceGUID` property.
 
 A director example that migrates the forms of each source site to a workspace named after the site:
 
