@@ -16,7 +16,7 @@ If you are migrating from Kentico Xperience 13, remember to [update your source 
 
 The target of the migration must be an Xperience by Kentico instance that fulfills the following requirements:
 
-- The instance must run Xperience by Kentico **31.9.2 or newer**.
+- The instance must run Xperience by Kentico **31.11.0 or newer**.
 - The instance's database and file system must be accessible from the environment where you run the migration.
 - The target application _must not be running_ when you start the migration.
 - The target instance must be empty except for data from the source instance created by previous runs of this tool.
@@ -376,10 +376,25 @@ If required, you can [configure the tool](#convert-attachments-and-media-library
 
 #### Forms
 
-The migration does not include the content of form autoresponder and notification emails. You can customize the default migration of fields using the [extensibility feature](../Migration.Tool.Extensions/README.md).
+In Xperience by Kentico, the Forms application is scoped under [workspaces](https://docs.kentico.com/x/workspaces_xp). The workspace where the form is placed on the target instance is determined in the following way:
 
-You can migrate form autoresponders to Xperience by Kentico manually by copying your HTML code and content into Email
-templates and Emails. See [Emails](https://docs.xperience.io/x/IaDWCQ).
+- [TargetWorkspaceName configuration option](#configuration): specifies the workspace on the target where the forms are migrated by default. Use the codename of an existing workspace.
+  - Required when the target project has multiple workspaces and a form director does not assign a workspace to every form. Can be omitted when only a single workspace exist on the target, and that workspace is then used automatically.
+- [Custom migration logic](../docs/customization/Form-Directors.md): You can migrate individual forms to any workspace using a form director (`FormDirectorBase`). For example, you can migrate forms from each source site to a separate workspace named after the site.
+  - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option.
+  - Form directors can create workspaces during migration.
+- Repeated migrations: forms that already exist on the target instance keep their current workspace. Workspaces set explicitly by a form director are applied on every migration run.
+
+Form fields:
+
+- You can customize the default migration of fields using the [extensibility feature](../Migration.Tool.Extensions/README.md).
+
+The migration does not include the content of:
+
+- form autoresponder emails
+- notification emails
+
+You can migrate form autoresponders to Xperience by Kentico manually by copying your HTML code and content into Email templates and Emails. See [Emails](https://docs.kentico.com/x/IaDWCQ).
 
 #### Users
 
@@ -704,7 +719,7 @@ Add the options under the `Settings` section in the configuration file.
 | LegacyFlatAssetTree                                               | Use legacy behavior of versions up to 2.3.0. Content folders for asset content items will be created in a flat structure (all under root folder)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | LegacyPermissiveMediaLibrarySubfolders                            | Allows media library subfolder names that don’t follow current Xperience by Kentico naming rules. When set to `true`, skips validation requiring only alphanumeric characters, underscores, and hyphens, and allows names that may otherwise conflict with OS-reserved keywords (such as `CON`, `PRN`, `AUX`). This configuration should only be used when necessary (for example, when re-running migrations from older tool versions), as it may limit functionality like media library migration to the [Content hub](https://docs.kentico.com/documentation/business-users/content-hub).                                                          |
 | AssetRootFolders                                                  | Dictionary defining the root folder for Asset content items per site: Key is site name (`CMS_Site.SiteName`). Value is in format _/FolderDisplayName1/FolderDisplayName2/..._                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| TargetWorkspaceName                                               | The code name of the [workspace](https://docs.kentico.com/x/workspaces_xp) to which content items, content folders and other related entities are migrated. This workspace is used if another workspace is not specified explicitly, for example by the content item director API in [migration customizations](../Migration.Tool.Extensions/README.md). This configuration is not necessary if the target project only contains a single workspace.                                                                                                                                                                                                  |
+| TargetWorkspaceName                                               | The code name of an existing [workspace](https://docs.kentico.com/x/workspaces_xp) on the target instance to which [content items](https://docs.kentico.com/x/content_items_xp), [content folders](https://docs.kentico.com/documentation/business-users/content-hub/content-hub-folders#content-folders) and [forms](https://docs.kentico.com/x/WAKiCQ) are migrated. This workspace is used if another workspace is not specified by the content item director or form director API in [migration customizations](../Migration.Tool.Extensions/README.md). This configuration is not necessary if the target project only contains a single workspace.                                                                                                                                                                                                  |
 | MemberIncludeUserSystemFields                                     | Determines which system fields from the _CMS_User_ and _CMS_UserSettings_ tables are migrated to _CMS_Member_ in Xperience by Kentico. Fields that do not exist in _CMS_Member_ are automatically created. <br /><br />Listed fields are added to _CMS_Member_ as custom fields. The sample `appsettings.json` file included with the tool by default sets this option to `null`, which migrates only the system fields that have a counterpart in Xperience by Kentico (with the exception of fields storing authentication data) and all custom user fields. Earlier versions of the sample file listed all user fields; if you reuse an old configuration file, review this option. See the [Members section](#members) for more information.                                                                                                                                                                                     |
 | IncludeExtendedMetadata                                           | Migrates DocumentPageTitle, DocumentPageDescription and DocumentPageKeywords if they are available in the source instance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | UseOmActivityNodeRelationAutofix                                  | Determines how the migration handles references from Contact management activities to non-existing pages.<br /><br />Possible options:<br />`DiscardData` - faulty references are removed,<br />`AttemptFix` - references are updated to the IDs of corresponding pages created by the migration,<br />`Error` - an error is reported and the reference can be translated or otherwise handled manually                                                                                                                                                                                                                                               |
