@@ -2,6 +2,7 @@
 using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Extensions.CommunityMigrations;
+
 public class SamplePageToWidgetDirector : ContentItemDirectorBase
 {
     public override void Direct(ContentItemSource source, IContentItemActionProvider options)

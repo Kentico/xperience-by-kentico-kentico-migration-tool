@@ -3,6 +3,7 @@ using Migration.Tool.KXP.Api.Services.CmsClass;
 using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Extensions.CommunityMigrations;
+
 public class SampleWidgetMigration : IWidgetMigration
 {
     public int Rank => 1;
