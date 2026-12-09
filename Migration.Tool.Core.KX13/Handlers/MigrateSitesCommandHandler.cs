@@ -52,6 +52,7 @@ public class MigrateSitesCommandHandler(
                     .WhereEquals(nameof(WebsiteChannelInfo.WebsiteChannelChannelID), existingChannel.ChannelID)
                     .FirstOrDefault();
                 WarnOnLanguageRoutingModeMismatch(existingChannel, existingWebsiteChannel, sourceUsesLanguageDomains);
+                WarnOnPrimaryLanguagePrefixMismatch(existingChannel, existingWebsiteChannel, !sourceUsesLanguageDomains && SourcePrefixesPrimaryLanguageUrls(kx13CmsSite));
 
                 // regenerate the suggestion for existing sites too, reusing the stored (already sanitized) channel domain
                 CollectDomainConfiguration(
@@ -181,6 +182,15 @@ public class MigrateSitesCommandHandler(
             {
                 websiteChannelModel.WebsiteChannelDomain = domainName;
                 websiteChannelModel.WebsiteChannelPrimaryContentLanguageGuid = migratedCultureCodes[defaultCultureCode].ContentLanguageGUID;
+
+                // like the routing mode, the setting is fixed at channel creation - the pages migration stores the source url paths as they are
+                if (SourcePrefixesPrimaryLanguageUrls(kx13CmsSite))
+                {
+                    logger.LogInformation(
+                        "Site '{SiteName}' uses the language prefix in URLs of the default culture '{Culture}' - the website channel will be created with the language prefix also in URLs of the primary language",
+                        kx13CmsSite.SiteName, defaultCultureCode);
+                    websiteChannelModel.WebsiteChannelPrefixPrimaryLanguageUrls = true;
+                }
             }
             var webSiteChannelResult = await importer.ImportAsync(websiteChannelModel);
 
@@ -449,6 +459,43 @@ public class MigrateSitesCommandHandler(
                 existingChannel.ChannelName,
                 targetUsesLanguageDomains ? WebsiteChannelLanguageRoutingMode.LanguageDomains : WebsiteChannelLanguageRoutingMode.PathPrefix,
                 sourceUsesLanguageDomains ? WebsiteChannelLanguageRoutingMode.LanguageDomains : WebsiteChannelLanguageRoutingMode.PathPrefix);
+        }
+    }
+
+    // CMS.DocumentEngine.Routing settings of KX13
+    private const int ROUTING_MODE_BASED_ON_CONTENT_TREE = 1;
+    private const int ROUTING_URL_CULTURE_FORMAT_LANGUAGE_PREFIX = 0;
+
+    /// <summary>
+    /// Url paths of the site's default culture start with the language prefix when the site uses content tree-based routing
+    /// with the language prefix url format and does not hide the prefix for the default culture.
+    /// </summary>
+    private bool SourcePrefixesPrimaryLanguageUrls(CmsSite site) =>
+        KenticoHelper.GetSettingsKey<int>(kx13ContextFactory, site.SiteId, SettingsKeys.CMSRoutingMode) is ROUTING_MODE_BASED_ON_CONTENT_TREE
+        && (KenticoHelper.GetSettingsKey<int>(kx13ContextFactory, site.SiteId, SettingsKeys.CMSRoutingURLCultureFormat) ?? ROUTING_URL_CULTURE_FORMAT_LANGUAGE_PREFIX) is ROUTING_URL_CULTURE_FORMAT_LANGUAGE_PREFIX
+        && KenticoHelper.GetSettingsKey<bool>(kx13ContextFactory, site.SiteId, SettingsKeys.CMSHideLanguagePrefixForDefaultCultureURL) is not true;
+
+    /// <summary>
+    /// <see cref="WebsiteChannelInfo.WebsiteChannelPrefixPrimaryLanguageUrls"/> is fixed at channel creation, same as the routing mode -
+    /// see <see cref="WarnOnLanguageRoutingModeMismatch"/>.
+    /// </summary>
+    private void WarnOnPrimaryLanguagePrefixMismatch(ChannelInfo existingChannel, WebsiteChannelInfo? websiteChannel, bool sourcePrefixesPrimaryLanguageUrls)
+    {
+        if (websiteChannel is not { WebsiteChannelLanguageRoutingMode: WebsiteChannelLanguageRoutingMode.PathPrefix })
+        {
+            // a routing mode mismatch is reported separately, the prefix of the primary language applies to path-prefix channels only
+            return;
+        }
+
+        if (sourcePrefixesPrimaryLanguageUrls != websiteChannel.WebsiteChannelPrefixPrimaryLanguageUrls)
+        {
+            logger.LogWarning(
+                "Existing website channel '{ChannelName}' has {Setting}={TargetValue}, but the routing settings of the source site imply '{ExpectedValue}'. " +
+                "Existing channels are not updated by the migration and page url paths are migrated as they are - to get the expected setting, migrate the site into an empty target instance.",
+                existingChannel.ChannelName,
+                nameof(WebsiteChannelInfo.WebsiteChannelPrefixPrimaryLanguageUrls),
+                websiteChannel.WebsiteChannelPrefixPrimaryLanguageUrls,
+                sourcePrefixesPrimaryLanguageUrls);
         }
     }
 
