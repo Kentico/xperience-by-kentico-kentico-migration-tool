@@ -128,30 +128,32 @@ Start with the [Customization Guide](./docs/Customization-Guide.md) for an overv
 
 View all [project releases](https://github.com/Kentico/xperience-by-kentico-kentico-migration-tool/releases/).
 
-| Xperience Version | Library Version |
-| ----------------- | --------------- |
-| >= 31.9.2         | >= 4.5.1        |
-| >= 31.7.0         | >= 4.4.0        |
-| >= 31.5.0         | >= 4.3.0        |
-| >= 31.2.0         | >= 4.2.0        |
-| >= 31.0.0         | >= 4.0.0        |
-| >= 30.12.0        | >= 3.20.0       |
-| >= 30.11.0        | >= 3.18.0       |
-| >= 30.10.1        | >= 3.16.0       |
-| >= 30.8.0         | >= 3.12.0       |
-| >= 30.6.0         | >= 3.8.0        |
-| >= 30.5.1         | >= 3.6.0        |
-| >= 30.4.0         | >= 3.4.0        |
-| >= 30.3.1         | >= 3.3.0        |
-| >= 30.2.0         | >= 3.0.0        |
-| >= 30.1.1         | >= 2.3.0        |
-| >= 30.0.0         | >= 2.0.0        |
-| >= 29.7.0         | >= 1.6.0        |
-| >= 29.6.0         | >= 1.4.0        |
-| >= 29.5.2         | >= 1.3.0        |
-| >= 29.3.3         | >= 1.2.0        |
-| >= 29.2.0         | >= 1.1.0        |
-| >= 29.1.0         | >= 1.0.0        |
+Each Migration Tool release is built against one specific Xperience by Kentico version. The target Xperience by Kentico instance must run exactly the version listed for the Migration Tool release you use. Newer or older Xperience versions are not supported by that release. To migrate into a newer Xperience version, use the Migration Tool release that targets it.
+
+| Xperience Version | Migration Tool Version |
+| ----------------- | ---------------------- |
+| 31.9.2            | 4.5.1 – 4.5.2          |
+| 31.7.0            | 4.4.0 – 4.4.1          |
+| 31.5.0            | 4.3.0                  |
+| 31.2.0            | 4.2.0                  |
+| 31.0.0            | 4.0.0 – 4.1.1          |
+| 30.12.0           | 3.20.0 – 3.21.0        |
+| 30.11.0           | 3.18.0 – 3.19.0        |
+| 30.10.1           | 3.16.0 – 3.17.0        |
+| 30.9.0            | 3.14.0 – 3.15.0        |
+| 30.8.0            | 3.12.0 – 3.13.0        |
+| 30.6.0            | 3.8.0 – 3.11.1         |
+| 30.5.1            | 3.6.0 – 3.7.0          |
+| 30.4.0            | 3.4.0 – 3.5.1          |
+| 30.3.1            | 3.3.0 – 3.3.1          |
+| 30.2.0            | 3.0.0 – 3.2.1          |
+| 30.1.1            | 2.3.0 – 2.4.0          |
+| 30.0.0            | 2.0.0 – 2.2.0          |
+| 29.7.0            | 1.5.0 – 1.6.0          |
+| 29.5.2            | 1.3.0 – 1.4.0          |
+| 29.3.3            | 1.2.0                  |
+| 29.2.0            | 1.1.0                  |
+| 29.1.0            | 1.0.0                  |
 
 ## Dependencies
 
