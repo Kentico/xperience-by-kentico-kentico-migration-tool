@@ -99,6 +99,12 @@ public class MigrateFormsCommandHandler(
                         continue;
                     }
                 }
+                else
+                {
+                    // Mapping failures are already logged and recorded in protocol by the mapper
+                    logger.LogWarning("Form '{FormName}' ({FormGuid}) was not migrated - skipping form data migration", ksCmsForm.FormName, ksCmsForm.FormGUID);
+                    continue;
+                }
 
                 Debug.Assert(ksClass.ClassTableName != null, "kx13Class.ClassTableName != null");
                 // var csi = new ClassStructureInfo(kx13Class.ClassXmlSchema, kx13Class.ClassXmlSchema, kx13Class.ClassTableName);

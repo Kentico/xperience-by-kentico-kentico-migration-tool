@@ -132,6 +132,7 @@ Each Migration Tool release is built against one specific Xperience by Kentico v
 
 | Xperience Version | Migration Tool Version |
 | ----------------- | ---------------------- |
+| 31.11.0           | 4.6.0                  |
 | 31.9.2            | 4.5.1 – 4.5.2          |
 | 31.7.0            | 4.4.0 – 4.4.1          |
 | 31.5.0            | 4.3.0                  |
