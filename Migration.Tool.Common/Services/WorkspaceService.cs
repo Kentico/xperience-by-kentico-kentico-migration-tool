@@ -6,6 +6,7 @@ using Migration.Tool.Common.ContentItemOptions;
 using Migration.Tool.Common.Helpers;
 
 namespace Migration.Tool.Common.Services;
+
 public class WorkspaceService(IImporter importer, ILogger<WorkspaceService> logger, ToolConfiguration toolConfiguration)
 {
     public Lazy<WorkspaceInfo> FallbackWorkspace { get; } = new(() =>
@@ -46,7 +47,7 @@ public class WorkspaceService(IImporter importer, ILogger<WorkspaceService> logg
     /// <returns>GUID of existing or created workspace</returns>
     public async Task<Guid?> EnsureWorkspace(string name, string displayName)
     {
-        if (workspaceGuidCache.TryGetValue(displayName, out var cachedGuid))
+        if (workspaceGuidCache.TryGetValue(name, out var cachedGuid))
         {
             return cachedGuid;
         }

@@ -4,7 +4,7 @@
 
 Use this page as the docs-first entry point for data transformation extensions.
 
-Use this page when configuration alone is not enough and you need custom transformation logic for specific fields, widgets, content types, or page relationships.
+Use this page when configuration alone is not enough and you need custom transformation logic for specific fields, widgets, content types, page relationships, or form workspaces.
 
 > For conceptual understanding and migration strategies, see the [Upgrade Deep Dive guides](https://docs.kentico.com/x/upgrade_deep_dives_guides). If you are a developer new to upgrades and data migration, take the [developer training on upgrades](https://docs.kentico.com/paths/xbyk-upgrade-developer) in our Learn portal.
 
@@ -53,6 +53,17 @@ See [Content Item Directors (`ContentItemDirectorBase`)](Content-Item-Directors.
 - Migrate pages as widgets (e.g., convert `NewsItem` pages to `NewsWidget` widgets on their parent pages)
 - Link child pages as content item references (e.g., link child `Book` pages in a `Books` field when migrating `Author` pages to reusable content)
 - Apply conditional logic based on content structure or hierarchy
+
+### Form Directors (`FormDirectorBase`)
+
+Choose the target [workspaces](https://docs.kentico.com/x/workspaces_xp) for migrated forms based on custom logic. For example, you can migrate forms from each source site to a separate workspace named after the site.
+
+See [Form Directors (`FormDirectorBase`)](Form-Directors.md) for details and implementation.
+
+**Use cases:**
+
+- Migrate selected forms to specific workspaces using custom migration logic
+  - Workspaces may already exist on the target instance or a director can create them
 
 ### Widget Migrations (`IWidgetMigration`)
 
@@ -104,6 +115,7 @@ For detailed information about all available CLI parameters, their dependencies,
 | ------------------------------ | ------------------------------------- |
 | **Custom Class Mappings**      | `--page-types` `--custom-modules`     |
 | **Content Item Directors**     | `--pages`                             |
+| **Form Directors**             | `--forms`                             |
 | **Field Migrations**           | `--pages` `--forms` `--custom-tables` |
 | **Widget Migrations**          | `--pages`                             |
 | **Widget Property Migrations** | `--pages`                             |
@@ -128,14 +140,19 @@ After all pages are migrated, the tool performs a final pass to update `TreePath
 
 The Kentico Migration Tool uses a handler-based architecture where handlers automatically call your custom migrations during data transformation. Typically, you do not interact with handlers directly—simply register your migrations and the migration tool will invoke them automatically.
 
-Custom migrations are called during transformation:
+Field migrations, widget migrations and widget property migrations are called during transformation:
 
 1. **Selection** - The tool evaluates your migration's boolean `ShallMigrate()` method, which determines if your migration is applicable in the provided context (e.g., matching field names, widget types, or content types)
 2. **Ranking** - If multiple migrations match, the one with the lowest `Rank` value is selected and applied
-3. **Execution** - Once selected, the tool invokes your transformation method to migrate the data (e.g., `MigrateValue()`, `MigrateWidget()`, or `Direct()`)
+3. **Execution** - Once selected, the tool invokes your transformation method to migrate the data (e.g., `MigrateValue()` or `MigrateWidget()`)
 
 > [!TIP]
 > Use `Rank < 100000` in custom migrations when you want to override default system migrations.
+
+Class mappings and directors do not use the selection and ranking steps:
+
+- **Class mappings** are applied to every source class whose name you pass to `SetFrom` and `ConvertFrom`.
+- **Content item directors and form directors**: The tool calls every registered director for each content item or form. To limit a director to certain items, set conditions in the `Direct` methods, for example on the source site, page type or form name.
 
 ## Registration
 

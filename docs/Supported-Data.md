@@ -82,6 +82,7 @@ Currently, the Kentico Migration Tool supports the following types of data:
 
 ### Forms
 
+- Forms are migrated into a [workspace](https://docs.kentico.com/x/workspaces_xp) on the target instance. The workspace is determined by the `TargetWorkspaceName` configuration option or by a custom [form director](./customization/Form-Directors.md). See [`Migration.Tool.CLI/README.md - Forms`](../Migration.Tool.CLI/README.md#forms) for details.
 - The migration does not include the content of form autoresponder and notification emails. You can migrate form autoresponders to Xperience by Kentico manually by copying your HTML code and content into Email templates and Emails. See [Emails](https://docs.kentico.com/x/IaDWCQ).
 
 ### Users
