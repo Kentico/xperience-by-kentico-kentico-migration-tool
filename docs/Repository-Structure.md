@@ -81,6 +81,7 @@ The Migration.Tool.Extensions project contains custom migration logic. It compil
 | **[Custom widget migration](customization/Widget-Migrations.md)**                                   | `Migration.Tool.Extensions`            |
 | **[Custom class mapping](customization/Class-Mappings.md)**                                         | `Migration.Tool.Extensions`            |
 | **[Custom content type relationships](customization/Content-Item-Directors.md#custom-child-links)** | `Migration.Tool.Extensions`            |
+| **[Custom form workspace assignment](customization/Form-Directors.md)**                             | `Migration.Tool.Extensions`            |
 | **[Custom command pipeline behavior](customization/Pipeline-Behaviors.md)**                         | `Migration.Tool.Extensions`            |
 | **[Contributing bug fixes](../README.md#contributing)**                                                           | Relevant `Core.KX##` project           |
 | **Adding new data type support**                                                                                  | `Core.KX##` + `Common` + `CLI`         |
