@@ -384,6 +384,7 @@ In Xperience by Kentico, the Forms application is scoped under [workspaces](http
   - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option.
   - Form directors can create workspaces during migration.
 - Repeated migrations: forms that already exist on the target instance keep their current workspace. Workspaces set explicitly by a form director are applied on every migration run.
+- Forms without a resolvable workspace: if the workspace cannot be determined (for example, the target has multiple workspaces and `TargetWorkspaceName` is not set, or a form director references a workspace that does not exist), the form and its data are skipped and the failure is logged. The form's class and empty database table are still created on the target instance. Fix the workspace configuration and run the `--forms` migration again to complete the form.
 
 Form fields:
 

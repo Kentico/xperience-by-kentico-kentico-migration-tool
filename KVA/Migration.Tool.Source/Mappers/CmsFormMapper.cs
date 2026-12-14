@@ -51,25 +51,37 @@ public class CmsFormMapper(
             director.Direct(formSource.Value, actionProvider);
         }
 
-        if (actionProvider.WorkspaceOptions is { } workspaceOptions)
+        // Workspace resolution may throw (e.g., multiple workspaces in target instance and no TargetWorkspaceName, or invalid workspace options
+        // set by director) - fail only this form, not the whole migration run. This matches behavior of content item migration.
+        try
         {
-            // Workspace explicitly chosen by director is always applied
-            if (ResolveWorkspace(workspaceOptions) is { } workspace)
+            if (actionProvider.WorkspaceOptions is { } workspaceOptions)
             {
-                target.FormWorkspaceID = workspace.WorkspaceID;
+                // Workspace explicitly chosen by director is always applied
+                if (ResolveWorkspace(workspaceOptions) is { } workspace)
+                {
+                    target.FormWorkspaceID = workspace.WorkspaceID;
+                }
+                else
+                {
+                    addFailure(HandbookReferences
+                        .MissingRequiredDependency<WorkspaceInfo>(nameof(target.FormWorkspaceID), workspaceOptions)
+                        .AsFailure<BizFormInfo>()
+                    );
+                }
             }
-            else
+            // Assign fallback workspace only to forms without one, so that forms reassigned in target instance are not moved back on repeated migration
+            else if (newInstance || target.FormWorkspaceID == 0)
             {
-                addFailure(HandbookReferences
-                    .MissingRequiredDependency<WorkspaceInfo>(nameof(target.FormWorkspaceID), workspaceOptions)
-                    .AsFailure<BizFormInfo>()
-                );
+                target.FormWorkspaceID = workspaceService.FallbackWorkspace.Value.WorkspaceID;
             }
         }
-        // Assign fallback workspace only to forms without one, so that forms reassigned in target instance are not moved back on repeated migration
-        else if (newInstance || target.FormWorkspaceID == 0)
+        catch (Exception ex)
         {
-            target.FormWorkspaceID = workspaceService.FallbackWorkspace.Value.WorkspaceID;
+            addFailure(HandbookReferences
+                .ErrorCreatingTargetInstance<BizFormInfo>(ex)
+                .AsFailure<BizFormInfo>()
+            );
         }
 
         switch (source)
