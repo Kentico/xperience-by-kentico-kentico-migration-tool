@@ -98,9 +98,9 @@ The tool determines the [URL format for multilingual sites](https://docs.kentico
 - Sites from Kentico Xperience 13:
   - If the site has live site domain aliases bound to a non-default visitor culture, the channel is created with the language-specific domains URL format. See [Domain aliases](#domain-aliases) below.
   - Otherwise, the channel is created with the language prefix URL format. The prefix is used in URLs of the primary language if the source site shows the language prefix in URLs of its default culture.
-    - For example, if the site uses custom routing or hides the prefix for the default culture, the primary language URLs have no prefix.  
-  
-For Kentico Xperience 13 sources, if a channel already exists, later runs don't change the channels URL format, and the tool logs a warning if the source no longer matches the channel's setting. To change the URL format, migrate into an empty target database or convert the channel on the target using the [URL format conversion CLI tool](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#change-the-url-format-for-multilingual-sites) or the [CLI for changing the visibility of primary language prefix](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#add-or-remove-the-primary-language-url-prefix-in-existing-channels).
+    - For example, if the site uses custom routing or hides the prefix for the default culture, the primary language URLs have no prefix.
+
+For Kentico Xperience 13 sources, if a channel already exists, later runs don't change it, and the tool logs a warning if the source no longer matches the channel's setting. To change the URL format, migrate into an empty target database or convert the channel on the target using a CLI tool – see [Change the URL format](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#change-the-url-format-for-multilingual-sites) and [Add or remove primary language URL prefix](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#add-or-remove-the-primary-language-url-prefix-in-existing-channels).
 
 **Cultures** used by a site are migrated to [Languages](https://docs.kentico.com/documentation/developers-and-admins/configuration/languages) during a `--sites` migration:
 
