@@ -399,7 +399,7 @@ In Xperience by Kentico, the Forms application is scoped under [workspaces](http
 - [Custom migration logic](../docs/customization/Form-Directors.md): You can migrate individual forms to any workspace using a form director (`FormDirectorBase`). For example, you can migrate forms from each source site to a separate workspace named after the site.
   - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option.
   - Form directors can create workspaces during migration.
-- Repeated migrations: forms that already exist on the target instance keep their current workspace. Workspaces set explicitly by a form director are applied on every migration run.
+- Repeated migrations: the tool overwrites forms that already exist on the target instance with the source data, and discards changes made to those forms on the target. Existing forms keep their current workspace, except where a [form director](../docs/customization/Form-Directors.md) sets one explicitly, which is applied on every migration run. The tool does not copy form submissions again once the target table contains data.
 - Forms without a resolvable workspace: if the workspace cannot be determined (for example, the target has multiple workspaces and `TargetWorkspaceName` is not set, or a form director references a workspace that does not exist), the form and its data are skipped and the failure is logged. The form's class and empty database table are still created on the target instance. Fix the workspace configuration and run the `--forms` migration again to complete the form.
 
 Form fields:

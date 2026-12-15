@@ -6,9 +6,9 @@ Form directors (`FormDirectorBase`) can set the target [workspace](https://docs.
 
 By default, forms are migrated to the workspace specified by the `TargetWorkspaceName` [configuration option](../../Migration.Tool.CLI/README.md#configuration). Use a form director to override the default and specify different migration logic, for example, to make forms land in different workspaces, or to select the target workspace based on the properties of the source form.
 
-The director does not have to set a workspace for every form. Forms for which no director sets a workspace are placed in the workspace specified by the `TargetWorkspaceName` option when they are new on the target instance.
+Forms without an explicitly assigned workspace are placed in the workspace defined by `TargetWorkspaceName` when first created on the target instance.
 
-The workspaces set by a form director are applied on every migration run, including for forms that already exist on the target instance. Other existing forms, for which no director sets a workspace, keep their current workspace.
+The workspaces set by a form director are applied on every migration run, including for forms that already exist on the target instance. Other existing forms, for which no director sets a workspace, keep their current workspace. Repeated form migrations also overwrite the other properties of all existing forms, such as the name, access settings and form fields, with the source values, and discard changes made to those forms on the target.
 
 ## Create Form Directors
 
