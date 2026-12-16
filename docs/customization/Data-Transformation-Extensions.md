@@ -140,7 +140,7 @@ After all pages are migrated, the tool performs a final pass to update `TreePath
 
 The Kentico Migration Tool uses a handler-based architecture where handlers automatically call your custom migrations during data transformation. Typically, you do not interact with handlers directly—simply register your migrations and the migration tool will invoke them automatically.
 
-Field migrations, widget migrations and widget property migrations are called during transformation:
+Field migrations, widget migrations, and widget property migrations are called during transformation:
 
 1. **Selection** - The tool evaluates your migration's boolean `ShallMigrate()` method, which determines if your migration is applicable in the provided context (e.g., matching field names, widget types, or content types)
 2. **Ranking** - If multiple migrations match, the one with the lowest `Rank` value is selected and applied

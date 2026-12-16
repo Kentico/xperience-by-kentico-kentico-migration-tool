@@ -16,7 +16,7 @@ If you are migrating from Kentico Xperience 13, remember to [update your source 
 
 The target of the migration must be an Xperience by Kentico instance that fulfills the following requirements:
 
-- The instance must run Xperience by Kentico **31.11.0 or newer**.
+- The instance must run Xperience by Kentico **31.11.0**.
 - The instance's database and file system must be accessible from the environment where you run the migration.
 - The target application _must not be running_ when you start the migration.
 - The target instance must be empty except for data from the source instance created by previous runs of this tool.
@@ -92,7 +92,25 @@ Migration.Tool.CLI.exe migrate --sites --custom-modules --custom-tables --catego
 
 Each site on the source is migrated to a [website channel](https://docs.kentico.com/x/34HFC).
 
-**Domain aliases** (Kentico Xperience 13 sources only):
+The tool determines the [URL format for multilingual sites](https://docs.kentico.com/documentation/developers-and-admins/configuration/languages#content-languages-and-channel-url-formats) and creates the channel with the corresponding setting:
+
+- Sites from Kentico 11 and Kentico 12 are always migrated using the language prefix URL format with no prefix for the primary language.
+- Sites from Kentico Xperience 13:
+  - If the site has live site domain aliases bound to a non-default visitor culture, the channel is created with the language-specific domains URL format. See [Domain aliases](#domain-aliases) below.
+  - Otherwise, the channel is created with the language prefix URL format. The prefix is used in URLs of the primary language if the source site shows the language prefix in URLs of its default culture.
+    - For example, if the site uses custom routing or hides the prefix for the default culture, the primary language URLs have no prefix.
+
+For Kentico Xperience 13 sources, if a channel already exists, later runs don't change it, and the tool logs a warning if the source no longer matches the channel's setting. To change the URL format, migrate into an empty target database or convert the channel on the target using a CLI tool – see [Change the URL format](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#change-the-url-format-for-multilingual-sites) and [Add or remove primary language URL prefix](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#add-or-remove-the-primary-language-url-prefix-in-existing-channels).
+
+**Cultures** used by a site are migrated to [Languages](https://docs.kentico.com/documentation/developers-and-admins/configuration/languages) during a `--sites` migration:
+
+- If a language with a given formatting culture (e.g., en-US) already exists on the target, the existing language on the target is reused, and its GUID is changed to the source culture's GUID. However, the other values from the target are kept as they are.
+- Languages that do not exist yet on the target are [set up](https://docs.kentico.com/documentation/developers-and-admins/configuration/languages#set-up-a-new-language) with the code name corresponding to their formatting culture during migration.
+- Verify that the languages on the target have the desired code name before running the migration. In language prefix channels, the code name is used as the path prefix in URLs of new pages, while the path prefix of migrated pages is not modified.
+- Culture aliases are not migrated. If you want to keep using them in your URLs, change the language code name on the target after a `--sites` migration run.
+- The empty [boilerplate template](https://docs.kentico.com/documentation/developers-and-admins/installation#available-project-templates) already has English with en-US formatting culture by default.
+
+<a id="domain-aliases"></a>**Domain aliases** (Kentico Xperience 13 sources only):
 
 In Xperience by Kentico, website channels can use either the language prefix URL format or language-specific domains (domain per language). Both channel types can also have [inbound-only aliases](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#domain-aliases-and-environment-specific-domains) that allow website access but are not reflected in the URLs.
 
@@ -101,8 +119,8 @@ The tool only works with **live site** domain aliases and takes their domains fr
 - Migrating sites with **separate domains for different languages**:
   - If a site has live site [domain aliases](https://docs.kentico.com/13/multilingual-websites/setting-up-multilingual-websites/configuring-urls-for-multilingual-websites) bound to a non-default visitor culture, the tool creates the website channel with [language-specific domains](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#website-channels-in-private-cloud-environments) URL format.
     - The tool decides the URL format only when it creates the website channel. If the channel already exists, later runs don't change its URL format.
-    - If the source no longer matches the channel's URL format, the tool logs a warning. To change the URL format, migrate into an empty target database or convert the channel using the [conversion CLI tool](https://docs.kentico.com/documentation/developers-and-admins/configuration/website-channel-management#change-the-url-format-for-multilingual-sites) on the target.
-  - Language-specific domains require Xperience by Kentico version 31.9.0 or newer and are currently not supported in the [Xperience by Kentico SaaS environment](https://docs.kentico.com/documentation/developers-and-admins/saas/saas-overview).
+    - If the source no longer matches the channel's URL format, the tool logs a warning.
+  - Language-specific domains are currently not supported in the [Xperience by Kentico SaaS environment](https://docs.kentico.com/documentation/developers-and-admins/saas/saas-overview).
   - Xperience by Kentico does not store language-specific domains and additional channel domains in the database. Instead, the domains are set via ASP.NET Core [Configuration providers](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration) and the `WebsiteChannelDomainOptions` options class.
   - The tool generates a suggested `WebsiteChannelDomains` configuration section, written to `WebsiteChannelDomains.suggested.json` in the target project folder (`XbyKDirPath` setting) and logs it as a warning at the end of the `--sites` migration. The warning does not mean that the migration failed.
     - Nothing changes on the target until you add this configuration into your application. The tool overwrites this file on every `--sites` run and deletes it when there's nothing to suggest. Don't edit the file directly. Instead, use its content in your configuration.
@@ -146,8 +164,6 @@ The tool only works with **live site** domain aliases and takes their domains fr
     - Do not add the `DomainOverrides` section if you plan to use [Xperience by Kentico SaaS](https://docs.kentico.com/documentation/developers-and-admins/saas/saas-overview) or if the channel uses language-specific domains.
 
 - Live site domain aliases without a valid presentation URL are skipped with a warning.
-
-- Sites from Kentico 11 and Kentico 12 are always migrated using the language prefix URL format.
 
 #### Content types
 
@@ -379,11 +395,11 @@ If required, you can [configure the tool](#convert-attachments-and-media-library
 In Xperience by Kentico, the Forms application is scoped under [workspaces](https://docs.kentico.com/x/workspaces_xp). The workspace where the form is placed on the target instance is determined in the following way:
 
 - [TargetWorkspaceName configuration option](#configuration): specifies the workspace on the target where the forms are migrated by default. Use the codename of an existing workspace.
-  - Required when the target project has multiple workspaces and a form director does not assign a workspace to every form. Can be omitted when only a single workspace exist on the target, and that workspace is then used automatically.
+  - Required when the target project has multiple workspaces and a form director does not assign a workspace to every form. Can be omitted when only a single workspace exists on the target, and that workspace is then used automatically.
 - [Custom migration logic](../docs/customization/Form-Directors.md): You can migrate individual forms to any workspace using a form director (`FormDirectorBase`). For example, you can migrate forms from each source site to a separate workspace named after the site.
   - The workspace set by the form director takes precedence over the `TargetWorkspaceName` option.
   - Form directors can create workspaces during migration.
-- Repeated migrations: forms that already exist on the target instance keep their current workspace. Workspaces set explicitly by a form director are applied on every migration run.
+- Repeated migrations: the tool overwrites forms that already exist on the target instance with the source data, and discards changes made to those forms on the target. Existing forms keep their current workspace, except where a [form director](../docs/customization/Form-Directors.md) sets one explicitly, which is applied on every migration run. The tool does not copy form submissions again once the target table contains data.
 - Forms without a resolvable workspace: if the workspace cannot be determined (for example, the target has multiple workspaces and `TargetWorkspaceName` is not set, or a form director references a workspace that does not exist), the form and its data are skipped and the failure is logged. The form's class and empty database table are still created on the target instance. Fix the workspace configuration and run the `--forms` migration again to complete the form.
 
 Form fields:
