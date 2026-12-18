@@ -60,7 +60,6 @@ public static class Kx12CoreDiExtensions
         services.AddTransient<IEntityMapper<MemberInfoMapperSource, MemberInfo>, MemberInfoMapper>();
         services.AddTransient<IEntityMapper<KX12M.CmsUserRole, UserRoleInfo>, UserRoleInfoMapper>();
         services.AddTransient<IEntityMapper<KX12M.OmContactGroup, ContactGroupInfo>, OmContactGroupMapper>();
-        services.AddTransient<IEntityMapper<KX12M.OmContactStatus, ContactStatusInfo>, OmContactStatusMapper>();
         services.AddTransient<IEntityMapper<KX12M.CmsCountry, CountryInfo>, CountryInfoMapper>();
         services.AddTransient<IEntityMapper<KX12M.CmsState, StateInfo>, StateInfoMapper>();
 

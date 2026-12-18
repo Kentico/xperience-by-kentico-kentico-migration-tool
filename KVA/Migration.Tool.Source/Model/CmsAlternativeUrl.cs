@@ -4,14 +4,15 @@ using System.Data;
 using Migration.Tool.Common;
 
 namespace Migration.Tool.Source.Model;
+
 public partial interface ICmsAlternativeUrl : ISourceModel<ICmsAlternativeUrl>
 {
-    public int AlternativeUrlID { get; }
-    public Guid AlternativeUrlGUID { get; }
-    public int AlternativeUrlDocumentID { get; }
-    public int AlternativeUrlSiteID { get; }
-    public string AlternativeUrlUrl { get; }
-    public DateTime AlternativeUrlLastModified { get; }
+    int AlternativeUrlID { get; }
+    Guid AlternativeUrlGUID { get; }
+    int AlternativeUrlDocumentID { get; }
+    int AlternativeUrlSiteID { get; }
+    string AlternativeUrlUrl { get; }
+    DateTime AlternativeUrlLastModified { get; }
 
     static string ISourceModel<ICmsAlternativeUrl>.GetPrimaryKeyName(SemanticVersion version) => version switch
     {

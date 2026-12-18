@@ -1,4 +1,5 @@
 ﻿namespace Migration.Tool.Source.Mappers.FormMapperDirectives;
+
 public interface IFormActionProvider
 {
     /// <summary>

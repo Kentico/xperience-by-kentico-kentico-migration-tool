@@ -61,7 +61,6 @@ public static class K11CoreDiExtensions
         services.AddTransient<IEntityMapper<MemberInfoMapperSource, MemberInfo>, MemberInfoMapper>();
         services.AddTransient<IEntityMapper<CmsUserRole, UserRoleInfo>, UserRoleInfoMapper>();
         services.AddTransient<IEntityMapper<OmContactGroup, ContactGroupInfo>, OmContactGroupMapper>();
-        services.AddTransient<IEntityMapper<OmContactStatus, ContactStatusInfo>, OmContactStatusMapper>();
         services.AddTransient<IEntityMapper<CmsCountry, CountryInfo>, CountryInfoMapper>();
         services.AddTransient<IEntityMapper<CmsState, StateInfo>, StateInfoMapper>();
 

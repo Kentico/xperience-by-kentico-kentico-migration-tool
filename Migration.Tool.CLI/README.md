@@ -16,7 +16,7 @@ If you are migrating from Kentico Xperience 13, remember to [update your source 
 
 The target of the migration must be an Xperience by Kentico instance that fulfills the following requirements:
 
-- The instance must run Xperience by Kentico **31.11.0**.
+- The instance must run Xperience by Kentico **32.0.2**.
 - The instance's database and file system must be accessible from the environment where you run the migration.
 - The target application _must not be running_ when you start the migration.
 - The target instance must be empty except for data from the source instance created by previous runs of this tool.
@@ -322,8 +322,6 @@ The migration includes the following:
 - The following customizable system classes and their custom fields:
   - _Membership > User_
   - _Media libraries > Media file_
-  - _Contact management > Contact management - Account_ (however, accounts are currently not supported in Xperience by
-    Kentico)
   - _Contact management > Contact management - Contact_
 - You can customize the default migration of fields using the [extensibility feature](../Migration.Tool.Extensions/README.md).
 

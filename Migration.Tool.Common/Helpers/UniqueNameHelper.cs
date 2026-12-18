@@ -1,4 +1,5 @@
 ﻿namespace Migration.Tool.Common.Helpers;
+
 public static class UniqueNameHelper
 {
     /// <summary>

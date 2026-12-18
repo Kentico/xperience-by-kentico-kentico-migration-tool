@@ -1,6 +1,7 @@
 ﻿using Migration.Tool.Common.ContentItemOptions;
 
 namespace Migration.Tool.Source.Mappers.FormMapperDirectives;
+
 internal class FormActionProvider : IFormActionProvider
 {
     internal WorkspaceOptions? WorkspaceOptions { get; private set; }

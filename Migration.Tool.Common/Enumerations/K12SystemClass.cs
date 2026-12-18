@@ -476,7 +476,7 @@ public class K12SystemClass
         CMS_WorkflowUser
     ];
 
-    public static HashSet<string> Customizable = new(new[] { cms_user, media_file, OM_Account, OM_Contact }, StringComparer.InvariantCultureIgnoreCase);
+    public static HashSet<string> Customizable = new(new[] { cms_user, media_file, OM_Contact }, StringComparer.InvariantCultureIgnoreCase);
     public static HashSet<string> NoLongerSupported = new(new[] { cms_usersettings }, StringComparer.InvariantCultureIgnoreCase);
 }
 #pragma warning restore IDE1006

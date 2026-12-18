@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Xml.Linq;
 using CMS.ContentEngine;
 using CMS.ContentEngine.Internal;
 using CMS.Core;
@@ -650,7 +651,7 @@ public class ContentItemMapper(
                 CmsPageFormerUrlPathK13 k13Path => new FormerPageUrlPath(k13Path.PageFormerUrlPathCulture, k13Path.PageFormerUrlPathUrlPath, k13Path.PageFormerUrlPathLastModified),
                 _ => throw new NotImplementedException("Internal error 60fc462d-f59c-473c-bc4b-852263bb0ad7. Report this issue.")
             }).ToArray()
-            : (IEnumerable<FormerPageUrlPath>)([]);
+            : (IEnumerable<FormerPageUrlPath>)[];
 
 
     private ContentItemDirectiveBase GetDirective(ContentItemSource contentItemSource)
@@ -866,6 +867,30 @@ public class ContentItemMapper(
             }
         }
     }
+    /// <summary>
+    /// Returns the names of fields marked with <c>external="true"</c> in a source form definition.
+    /// Xperience by Kentico no longer exposes this flag on <see cref="FormFieldInfo"/>, so it is read from the XML directly.
+    /// </summary>
+    private static HashSet<string> GetExternalFieldNames(string? sourceFormDefinition)
+    {
+        var externalFieldNames = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
+        if (string.IsNullOrWhiteSpace(sourceFormDefinition))
+        {
+            return externalFieldNames;
+        }
+
+        foreach (var field in XDocument.Parse(sourceFormDefinition).Descendants("field"))
+        {
+            if (bool.TryParse(field.Attribute("external")?.Value, out bool isExternal) && isExternal &&
+                field.Attribute(FormDefinitionPatcher.FieldAttrColumn)?.Value is { } columnName)
+            {
+                externalFieldNames.Add(columnName);
+            }
+        }
+
+        return externalFieldNames;
+    }
+
     private async Task MapCoupledDataFieldValues(
       Dictionary<string, object?> target,
       Func<string, object?> getSourceValue,
@@ -882,6 +907,8 @@ public class ContentItemMapper(
   )
     {
         Debug.Assert(sourceNodeClass.ClassTableName != null, "sourceNodeClass.ClassTableName != null");
+
+        var externalFieldNames = GetExternalFieldNames(sourceNodeClass.ClassFormDefinition);
 
         foreach (string targetColumnName in newColumnNames)
         {
@@ -900,9 +927,7 @@ public class ContentItemMapper(
                 continue;
             }
 
-#pragma warning disable CS0618 // Type or member is obsolete
-            if (oldFormInfo.GetFormField(targetFieldName)?.External is true)
-#pragma warning restore CS0618 // Type or member is obsolete
+            if (externalFieldNames.Contains(targetFieldName))
             {
                 logger.LogTrace("Skipping '{FieldName}' - is external", targetFieldName);
                 continue;

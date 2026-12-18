@@ -1,4 +1,5 @@
 ﻿namespace Migration.Tool.Source;
+
 public static class FieldConstants
 {
     /// <summary>

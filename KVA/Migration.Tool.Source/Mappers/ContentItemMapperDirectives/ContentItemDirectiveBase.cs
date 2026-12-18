@@ -5,6 +5,7 @@ using Migration.Tool.Source.Model;
 using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 internal abstract class ContentItemDirectiveBase : IUmtModel
 {
     public string? PageTemplateIdentifier { get; set; }

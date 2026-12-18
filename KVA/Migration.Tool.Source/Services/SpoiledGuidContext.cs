@@ -19,11 +19,8 @@ namespace Migration.Tool.Source.Services;
 /// <param name="logger"></param>
 public class SpoiledGuidContext(ModelFacade modelFacade, ILogger<SpoiledGuidContext> logger) : ISpoiledGuidContext
 {
-    private IDictionary<Guid, ImmutableList<SpoiledDocumentGuidInfo>>? spoiledDocumentGuids;
-    private IDictionary<Guid, ImmutableList<SpoiledNodeGuidInfo>>? spoiledNodeGuids;
-
     internal IDictionary<Guid, ImmutableList<SpoiledDocumentGuidInfo>> SpoiledDocumentGuids =>
-        spoiledDocumentGuids ??= modelFacade.Select("""
+        field ??= modelFacade.Select("""
                                                      SELECT DocumentGUID, NodeSiteID, NodeID 
                                                      FROM View_CMS_Tree_Joined TJ
                                                      WHERE EXISTS(
@@ -47,7 +44,7 @@ public class SpoiledGuidContext(ModelFacade modelFacade, ILogger<SpoiledGuidCont
             );
 
     internal IDictionary<Guid, ImmutableList<SpoiledNodeGuidInfo>> SpoiledNodeGuids =>
-        spoiledNodeGuids ??= modelFacade.Select("""
+        field ??= modelFacade.Select("""
                                                  SELECT NodeGUID, NodeSiteID 
                                                  FROM View_CMS_Tree_Joined TJ
                                                  WHERE EXISTS (

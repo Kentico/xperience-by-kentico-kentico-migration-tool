@@ -7,6 +7,7 @@ using Migration.Tool.Common.ContentItemOptions;
 using Migration.Tool.Common.Helpers;
 
 namespace Migration.Tool.Common.Services;
+
 public class ContentFolderService(IImporter importer, ILogger<ContentFolderService> logger, WorkspaceService workspaceService)
 {
     private const int MaxFolderNameLength = 50;
