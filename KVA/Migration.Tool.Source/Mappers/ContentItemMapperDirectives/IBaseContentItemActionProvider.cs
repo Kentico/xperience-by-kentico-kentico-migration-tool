@@ -1,4 +1,5 @@
 ﻿namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 public interface IBaseContentItemActionProvider
 {
     void OverrideContentFolder(Guid contentFolderGuid);

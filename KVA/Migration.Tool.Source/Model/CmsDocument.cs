@@ -4,6 +4,7 @@ using System.Data;
 using Migration.Tool.Common;
 
 namespace Migration.Tool.Source.Model;
+
 public partial interface ICmsDocument : ISourceModel<ICmsDocument>
 {
     int DocumentID { get; }

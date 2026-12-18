@@ -3,6 +3,7 @@ using Migration.Tool.Source.Model;
 using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 internal partial class ContentItemActionProvider : IContentItemActionProvider
 {
     internal ContentItemDirectiveBase Directive { get; private set; } = new PassthroughDirective();

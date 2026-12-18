@@ -2,6 +2,7 @@
 using Newtonsoft.Json.Linq;
 
 namespace Migration.Tool.Source.Mappers.ContentItemMapperDirectives;
+
 public interface IContentItemActionProvider : IBaseContentItemActionProvider
 {
     /// <param name="widgetType">Identifier as passed to RegisterWidget attribute in target instance</param>

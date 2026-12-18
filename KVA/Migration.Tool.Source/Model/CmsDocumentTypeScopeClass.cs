@@ -4,6 +4,7 @@ using System.Data;
 using Migration.Tool.Common;
 
 namespace Migration.Tool.Source.Model;
+
 public partial interface ICmsDocumentTypeScopeClass : ISourceModel<ICmsDocumentTypeScopeClass>
 {
     int ScopeID { get; }

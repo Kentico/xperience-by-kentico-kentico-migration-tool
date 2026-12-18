@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 
 namespace Migration.Tool.CLI;
+
 public static class ConfigurationExtensions
 {
     public static IConfigurationSection GetSectionWithFallback(this IConfigurationSection section, string key, params string[] fallbackKeys)
