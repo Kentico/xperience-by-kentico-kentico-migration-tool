@@ -6,7 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Kentico.Xperience.WebApp" Version="31.11.0" />
+        <PackageReference Include="Kentico.Xperience.WebApp" Version="32.0.2" />
     </ItemGroup>
 
 </Project>

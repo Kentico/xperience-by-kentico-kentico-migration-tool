@@ -168,13 +168,6 @@ public class PrimaryKeyLocatorService(
                 return true;
             }
 
-            if (sourceType == typeof(KX12M.OmContactStatus))
-            {
-                string statusName = KX12Context.OmContactStatuses.Where(c => c.ContactStatusId == sourceId).Select(x => x.ContactStatusName).Single();
-                targetId = ContactStatusInfo.Provider.Get().WhereEquals(nameof(ContactStatusInfo.ContactStatusName), statusName).Select(x => x.ContactStatusID).Single();
-                return true;
-            }
-
             if (sourceType == typeof(KX12M.OmContact))
             {
                 var contactGuid = KX12Context.OmContacts.Where(c => c.ContactId == sourceId).Select(x => x.ContactGuid).Single();
