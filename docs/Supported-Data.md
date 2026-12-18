@@ -117,7 +117,7 @@ Currently, the Kentico Migration Tool supports the following types of data:
   - Custom modules
   - All classes associated with custom modules
   - All data stored within custom module classes
-  - The following customizable system classes and their custom fields: _User_, _Media file_, _Contact management - Account_ (however, accounts are currently not supported in Xperience by Kentico), _Contact management - Contact_
+  - The following customizable system classes and their custom fields: _User_, _Media file_, _Contact management - Contact_
 - Module and class migration does NOT include:
   - UI elements and all related user interface settings. The administration of Xperience by Kentico uses a different technology stack than earlier Kentico versions and is incompatible. To learn how to build the administration UI, see [Extend the administration interface](https://docs.kentico.com/x/GwKQC) and [Example - Offices management application](https://docs.kentico.com/x/hIFwCg).
   - Alternative forms under classes and UI-related configuration of class fields (field labels, Form controls, etc.). After the migration, you must manually create the appropriate [UI forms](https://docs.kentico.com/x/V6rWCQ) in Xperience by Kentico.

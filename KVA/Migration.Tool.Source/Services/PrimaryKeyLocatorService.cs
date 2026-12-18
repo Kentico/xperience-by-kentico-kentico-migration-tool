@@ -163,13 +163,6 @@ public class PrimaryKeyLocatorService(
                 return true;
             }
 
-            if (sourceType == typeof(IOmContactStatus))
-            {
-                string? sourceName = modelFacade.SelectById<IOmContactStatus>(sourceId)?.ContactStatusName;
-                targetId = ContactStatusInfo.Provider.Get().WhereEquals(nameof(ContactStatusInfo.ContactStatusName), sourceName).Select(x => x.ContactStatusID).Single();
-                return true;
-            }
-
             if (sourceType == typeof(IOmContact))
             {
                 var sourceGuid = modelFacade.SelectById<IOmContact>(sourceId)?.ContactGUID;
